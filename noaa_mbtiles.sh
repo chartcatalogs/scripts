@@ -16,9 +16,9 @@ fi
 CATALOGNAME='NOAA_MBTiles_Catalog.xml'
 
 WORKDIR='/tmp'
-rm -f ${WORKDIR}/mbtiles_catalog.json
-if wget -q -P ${WORKDIR} https://tileservice.charts.noaa.gov/mbtiles/mbtiles_catalog.json; then
-  ./noaa_mbtiles.py ${WORKDIR}/mbtiles_catalog.json > ${WORKDIR}/${CATALOGNAME}
+rm -f ${WORKDIR}/ncds_mbtiles.geojson
+if wget -q -O ${WORKDIR}/ncds_mbtiles.geojson 'https://gis.charttools.noaa.gov/arcgis/rest/services/MarineChart_Services/ncds_tilecache_metadata/MapServer/0/query?where=1%3D1&outFields=baseline%2Cdate_creat%2Cname%2Cobjectid%2Csize&orderByFields=objectid&returnGeometry=false&f=geojson'; then
+  ./noaa_mbtiles.py ${WORKDIR}/ncds_mbtiles.geojson > ${WORKDIR}/${CATALOGNAME}
   if xmllint --noout ${WORKDIR}/${CATALOGNAME} 2>&1 >/dev/null; then
     cat ${WORKDIR}/${CATALOGNAME} | xmllint --format - >  ${TARGETDIR}/${CATALOGNAME}
     rm ${WORKDIR}/${CATALOGNAME}
